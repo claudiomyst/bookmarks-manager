@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bookmarks Manager</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/icons/icon-32.png">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand-zone">
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="mobile-menu-btn"
+          aria-label="Abrir menu de pastas"
+          aria-expanded="false"
+        ></button>
+        <div id="brand-mark" class="brand-mark" aria-hidden="true"></div>
+        <span class="brand-name">Bookmarks Manager</span>
+      </div>
+
+      <div class="topbar-center">
+        <div class="search-pill">
+          <span id="search-icon-slot" aria-hidden="true"></span>
+          <label id="label-search-sr" for="search-input" class="sr-only">Pesquisar favoritos, pastas ou URLs</label>
+          <input
+            id="search-input"
+            type="search"
+            class="search-input"
+            placeholder="Pesquisar nos seus favoritos, pastas ou URLs…"
+            autocomplete="off"
+          >
+          <button
+            id="search-clear-btn"
+            type="button"
+            class="search-clear-btn"
+            aria-label="Limpar pesquisa"
+            hidden
+          ></button>
+          <kbd class="kbd-shortcut" aria-hidden="true">Ctrl K</kbd>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btn-new-folder" type="button" class="btn btn-secondary">
+          <span id="icon-new-folder" aria-hidden="true"></span>
+          <span id="label-new-folder" class="btn-label-hide-sm">Nova pasta</span>
+        </button>
+        <button id="btn-new-bookmark" type="button" class="btn btn-primary">
+          <span id="icon-new-bookmark" aria-hidden="true"></span>
+          <span id="label-new-bookmark">Novo favorito</span>
+        </button>
+        <button
+          id="btn-theme-toggle"
+          type="button"
+          class="btn btn-secondary"
+          title="Alternar tema (Automático, Claro ou Escuro)"
+        >
+          <span id="icon-theme" aria-hidden="true"></span>
+          <span id="label-theme" class="btn-label-hide-sm">Tema: Automático</span>
+        </button>
+        <button
+          id="btn-settings"
+          type="button"
+          class="btn btn-icon"
+          title="Configurações da extensão"
+          aria-label="Configurações da extensão"
+        ></button>
+      </div>
+    </header>
+
+    <div class="app-body">
+      <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+      <!-- Left Sidebar -->
+      <aside id="sidebar" class="sidebar" aria-label="Navegação de pastas"></aside>
+
+      <!-- Main Workspace -->
+      <main class="workspace">
+        <div class="workspace-top">
+          <nav id="breadcrumb" class="breadcrumb" aria-label="Caminho da pasta"></nav>
+
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <h1 id="workspace-title" class="folder-heading">Barra de favoritos</h1>
+              <span id="workspace-count" class="count-pill tnum">0 favoritos</span>
+              <span class="sync-pill">
+                <span class="status-dot dot-green" aria-hidden="true"></span>
+                <span id="label-sync-pill">Sincronizado com o Chrome</span>
+              </span>
+            </div>
+
+            <div class="toolbar-controls">
+              <div class="segmented" role="group" aria-label="Favoritos por página">
+                <button id="btn-size-10" type="button" class="seg-btn tnum" data-size="10">10 / pág</button>
+                <button id="btn-size-25" type="button" class="seg-btn tnum" data-size="25">25 / pág</button>
+                <button id="btn-size-50" type="button" class="seg-btn tnum" data-size="50">50 / pág</button>
+              </div>
+
+              <div class="segmented" role="group" aria-label="Modo de visualização">
+                <button id="btn-view-grid" type="button" class="seg-btn" data-view="grid"></button>
+                <button id="btn-view-list" type="button" class="seg-btn" data-view="list"></button>
+              </div>
+
+              <div id="card-size-group" class="segmented" role="group" aria-label="Tamanho dos cards">
+                <button id="btn-card-compact" type="button" class="seg-btn" data-card-size="compact" title="Compacto (120px)">P</button>
+                <button id="btn-card-medium" type="button" class="seg-btn" data-card-size="medium" title="Médio (152px)">M</button>
+                <button id="btn-card-large" type="button" class="seg-btn" data-card-size="large" title="Grande (220px)">G</button>
+              </div>
+
+              <button id="btn-add-separator" type="button" class="btn btn-secondary"></button>
+              <button id="btn-capture-page" type="button" class="btn btn-accent-soft tnum"></button>
+            </div>
+          </div>
+
+          <div id="capture-banner" class="capture-banner" hidden>
+            <div class="capture-banner-info">
+              <span id="capture-banner-spinner" aria-hidden="true"></span>
+              <span id="capture-banner-text" class="capture-banner-text">Capturando previews…</span>
+            </div>
+            <div class="capture-banner-track" aria-hidden="true">
+              <div id="capture-banner-fill" class="progress-fill" style="width: 0%"></div>
+            </div>
+            <button id="btn-cancel-capture" type="button" class="btn btn-secondary">Cancelar</button>
+          </div>
+
+          <div id="content-area"></div>
+        </div>
+
+        <footer id="pagination-bar" class="pagination-bar"></footer>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-stack" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./manager.js"></script>
+</body>
+</html>

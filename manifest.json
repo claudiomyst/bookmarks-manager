@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Bookmarks Manager",
+  "version": "0.1.0",
+  "description": "Organize e visualize seus favoritos do Chrome em grade paginada (10, 25 ou 50 por página) com previews silenciosos, pastas e separadores.",
+  "permissions": [
+    "bookmarks",
+    "storage",
+    "favicon",
+    "tabs"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Abrir Bookmarks Manager",
+    "default_icon": {
+      "16": "assets/icons/icon-16.png",
+      "32": "assets/icons/icon-32.png",
+      "48": "assets/icons/icon-48.png",
+      "128": "assets/icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "assets/icons/icon-16.png",
+    "32": "assets/icons/icon-32.png",
+    "48": "assets/icons/icon-48.png",
+    "128": "assets/icons/icon-128.png"
+  }
+}

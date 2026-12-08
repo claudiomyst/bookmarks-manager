@@ -1,0 +1,191 @@
+/* Design Tokens — Bookmarks Manager
+ * Derivado de DESIGN_SYSTEM.md (Temas Claro e Escuro com detecção automática do navegador)
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Cores — Tema Claro (Chromium Porcelain Studio) */
+  --color-bg-canvas: #F8F9FA;
+  --color-bg-surface: #FFFFFF;
+  --color-bg-subtle: #F1F3F4;
+  --color-bg-hover: #F5F7F9;
+
+  --color-border-hairline: #E2E5E9;
+  --color-border-strong: #DADCE0;
+
+  --color-text-primary: #1F2328;
+  --color-text-secondary: #5F6368;
+  --color-text-muted: #80868B;
+
+  --color-accent-primary: #1A73E8;
+  --color-accent-hover: #1557B0;
+  --color-accent-on-primary: #FFFFFF;
+  --color-accent-tint: #E8F0FE;
+  --color-accent-soft: #F0F6FF;
+  --color-accent-border: #AECBFA;
+
+  --color-status-success: #188038;
+  --color-status-success-bg: #E6F4EA;
+  --color-status-warning: #B06000;
+  --color-status-warning-dot: #E37400;
+  --color-status-warning-bg: #FEF7E0;
+  --color-status-danger: #D93025;
+  --color-status-danger-bg: #FCE8E6;
+
+  --color-focus-ring: #1A73E8;
+  --color-overlay-surface: rgba(255, 255, 255, 0.96);
+  --color-scrim: rgba(15, 23, 42, 0.45);
+  --color-folder-active-fill: #D2E3FC;
+  --color-progress-track: #E4E8EE;
+
+  /* Sombras */
+  --shadow-none: none;
+  --shadow-card-hover: 0 6px 18px rgba(26, 115, 232, 0.14);
+  --shadow-floating: 0 2px 6px rgba(15, 23, 42, 0.12);
+  --shadow-modal: 0 16px 40px rgba(15, 23, 42, 0.16);
+
+  /* Tipografia */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  --text-heading-lg: 1.25rem;
+  --text-brand: 0.9375rem;
+  --text-heading-sm: 0.9375rem;
+  --text-body: 0.8125rem;
+  --text-control: 0.78125rem;
+  --text-caption: 0.71875rem;
+  --text-mono: 0.6875rem;
+  --text-section: 0.65625rem;
+
+  /* Espaçamento (múltiplos de 4px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+
+  /* Raios */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-pill: 999px;
+
+  /* Dimensões do shell */
+  --size-topbar-h: 60px;
+  --size-sidebar-w: 248px;
+  --size-preview-h: 152px;
+  --card-footer-pad: 10px 12px 11px;
+  --size-touch-min: 44px;
+
+  /* Transições */
+  --transition-fast: 150ms cubic-bezier(0.2, 0, 0, 1);
+  --transition-normal: 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Tema Escuro automático conforme tema atual do Chrome/SO */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --color-bg-canvas: #202124;
+    --color-bg-surface: #292A2D;
+    --color-bg-subtle: #35363A;
+    --color-bg-hover: #3C4043;
+
+    --color-border-hairline: #3C4043;
+    --color-border-strong: #5F6368;
+
+    --color-text-primary: #E8EAED;
+    --color-text-secondary: #9AA0A6;
+    --color-text-muted: #80868B;
+
+    --color-accent-primary: #8AB4F8;
+    --color-accent-hover: #AECBFA;
+    --color-accent-on-primary: #202124;
+    --color-accent-tint: rgba(138, 180, 248, 0.16);
+    --color-accent-soft: rgba(138, 180, 248, 0.12);
+    --color-accent-border: rgba(138, 180, 248, 0.36);
+
+    --color-status-success: #81C995;
+    --color-status-success-bg: rgba(129, 201, 149, 0.14);
+    --color-status-warning: #FDD663;
+    --color-status-warning-dot: #FDD663;
+    --color-status-warning-bg: rgba(253, 214, 99, 0.14);
+    --color-status-danger: #F28B82;
+    --color-status-danger-bg: rgba(242, 139, 130, 0.14);
+
+    --color-focus-ring: #8AB4F8;
+    --color-overlay-surface: rgba(32, 33, 36, 0.94);
+    --color-scrim: rgba(0, 0, 0, 0.65);
+    --color-folder-active-fill: rgba(138, 180, 248, 0.22);
+    --color-progress-track: #35363A;
+
+    --shadow-card-hover: 0 6px 20px rgba(0, 0, 0, 0.45);
+    --shadow-floating: 0 2px 8px rgba(0, 0, 0, 0.35);
+    --shadow-modal: 0 16px 40px rgba(0, 0, 0, 0.55);
+  }
+}
+
+/* Override manual para Tema Escuro */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg-canvas: #202124;
+  --color-bg-surface: #292A2D;
+  --color-bg-subtle: #35363A;
+  --color-bg-hover: #3C4043;
+
+  --color-border-hairline: #3C4043;
+  --color-border-strong: #5F6368;
+
+  --color-text-primary: #E8EAED;
+  --color-text-secondary: #9AA0A6;
+  --color-text-muted: #80868B;
+
+  --color-accent-primary: #8AB4F8;
+  --color-accent-hover: #AECBFA;
+  --color-accent-on-primary: #202124;
+  --color-accent-tint: rgba(138, 180, 248, 0.16);
+  --color-accent-soft: rgba(138, 180, 248, 0.12);
+  --color-accent-border: rgba(138, 180, 248, 0.36);
+
+  --color-status-success: #81C995;
+  --color-status-success-bg: rgba(129, 201, 149, 0.14);
+  --color-status-warning: #FDD663;
+  --color-status-warning-dot: #FDD663;
+  --color-status-warning-bg: rgba(253, 214, 99, 0.14);
+  --color-status-danger: #F28B82;
+  --color-status-danger-bg: rgba(242, 139, 130, 0.14);
+
+  --color-focus-ring: #8AB4F8;
+  --color-overlay-surface: rgba(32, 33, 36, 0.94);
+  --color-scrim: rgba(0, 0, 0, 0.65);
+  --color-folder-active-fill: rgba(138, 180, 248, 0.22);
+  --color-progress-track: #35363A;
+
+  --shadow-card-hover: 0 6px 20px rgba(0, 0, 0, 0.45);
+  --shadow-floating: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-modal: 0 16px 40px rgba(0, 0, 0, 0.55);
+}
+
+/* Tamanhos de card na grade */
+:root[data-card-size="compact"] {
+  --size-preview-h: 120px;
+  --card-footer-pad: 8px 10px 9px;
+}
+
+:root[data-card-size="medium"] {
+  --size-preview-h: 152px;
+  --card-footer-pad: 10px 12px 11px;
+}
+
+:root[data-card-size="large"] {
+  --size-preview-h: 220px;
+  --card-footer-pad: 12px 14px 13px;
+}

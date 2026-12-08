@@ -1,0 +1,18 @@
+# Sistema operacional
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Pacotes compilados da extensão
+*.zip
+*.crx
+*.pem
+
+# Segredos e variáveis de ambiente locais
+.env
+.env.*
+
+# Editores e dependências opcionais
+.vscode/
+.idea/
+node_modules/
